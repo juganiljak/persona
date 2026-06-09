@@ -1,0 +1,359 @@
+:root {
+    --bg-dark: #050508;
+    --bg-card: transparent;
+    --text-main: rgba(255, 255, 255, 0.9);
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --gold: rgba(220, 190, 120, 0.85);
+    --gold-dim: rgba(220, 190, 120, 0.1);
+    --font-sans: 'Pretendard', sans-serif;
+    --font-serif: 'Noto Serif KR', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-serif);
+    letter-spacing: 0.5px;
+    background-color: var(--bg-dark);
+    /* Film grain + dark cinematic radial bg */
+    background-image: 
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.05), transparent 60%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 60px; /* 광고 배너 높이만큼 여백 확보 */
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    /* overflow: hidden; 스크롤을 막는 원인이므로 제거하거나 x축만 숨김 */
+    overflow-x: hidden;
+}
+
+.page {
+    /* position: absolute; 제거. display: none 처리되므로 absolute일 필요가 없음 */
+    width: 100%; min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    padding: 40px 24px 100px 24px; /* 하단 광고 배너를 고려해 패딩 넉넉히 추가 */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================
+   1. Intro Page
+   ======================== */
+#introPage {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #1F222B 0%, #0F1115 100%);
+}
+.intro-sub {
+    font-family: var(--font-sans);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 6px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+.intro-title {
+    font-family: var(--font-serif);
+    font-size: 42px;
+    font-weight: 300;
+    line-height: 1.4;
+    letter-spacing: -1px;
+    margin-bottom: 30px;
+    word-break: keep-all;
+}
+.intro-desc {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 60px;
+    line-height: 1.8;
+}
+
+/* ========================
+   2. Question Page
+   ======================== */
+#questionPage {
+    padding-top: 60px;
+}
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+.q-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+.q-number {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--gold);
+}
+.q-scene {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+.q-text {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 300;
+    margin-bottom: 60px;
+    word-break: keep-all;
+    line-height: 1.6;
+    text-align: center;
+}
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.option-btn {
+    width: 100%;
+    padding: 20px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-radius: 0;
+    color: var(--text-muted);
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 300;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    word-break: keep-all;
+    
+    /* Animation hook from JS */
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeUp 0.5s forwards ease-out;
+}
+@keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.option-btn:hover, .option-btn:active {
+    color: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+/* ========================
+   3. Loading Page
+   ======================== */
+#loadingPage {
+    justify-content: center;
+    align-items: center;
+}
+.film-reel {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--text-muted);
+    border-radius: 50%;
+    border-top-color: var(--gold);
+    animation: spin 1s infinite linear;
+    margin-bottom: 20px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text {
+    color: var(--text-muted);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+/* ========================
+   4. Result Page
+   ======================== */
+#resultPage {
+    padding: 40px 16px;
+    align-items: center;
+}
+.result-card {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(220, 190, 120, 0.2);
+    border-radius: 0;
+    padding: 24px;
+    margin-bottom: 40px;
+    position: relative;
+}
+.result-card::before {
+    content: '';
+    position: absolute;
+    top: 4px; left: 4px; right: 4px; bottom: 4px;
+    border: 1px solid rgba(255,255,255,0.05);
+    z-index: -1;
+}
+.result-card-inner {
+    text-align: center;
+}
+.rc-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+.rc-title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    margin-bottom: 30px;
+}
+.rc-poster {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+.rc-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.rc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.rc-tags span {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 0;
+    font-size: 11px;
+    font-family: var(--font-sans);
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+.rc-desc {
+    font-size: 14px;
+    color: #D1D5DB;
+    line-height: 1.7;
+    word-break: keep-all;
+    text-align: left;
+    margin-bottom: 30px;
+}
+.rc-footer {
+    position: relative;
+    font-family: var(--font-serif);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    border-top: 1px dashed rgba(255,255,255,0.2); /* 티켓 절취선 느낌 */
+    padding-top: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.rc-footer::after {
+    content: '||| | || ||| | |||';
+    font-family: monospace;
+    font-size: 18px;
+    letter-spacing: -1px;
+    color: rgba(255,255,255,0.3);
+}
+
+.action-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ========================
+   Buttons
+   ======================== */
+.btn-primary, .btn-secondary {
+    width: 100%;
+    padding: 20px;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 300;
+    font-family: var(--font-sans);
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.4s;
+    background: transparent;
+}
+.btn-primary {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+.btn-primary:active, .btn-primary:hover {
+    background: var(--gold);
+    color: #000;
+}
+
+.btn-secondary {
+    border-color: rgba(255,255,255,0.2);
+    color: var(--text-main);
+}
+.btn-secondary:active, .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.6);
+}
+
+/* ========================
+   Global Ad Slot
+   ======================== */
+.global-ad-slot {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px; /* Standard mobile ad banner height */
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
